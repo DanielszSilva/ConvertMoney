@@ -5,20 +5,24 @@ const currencySelect = document.querySelector(".currency-select")
 const currencyToSelect = document.querySelector(".currency-to-select")
 
 
-function convertValues() {
+const convertValues = async () => {
 
-    const inputCurrencyValue = document.querySelector(".value-to-convert").value
-
+    const inputCurrencyValue = Number(
+        document.querySelector(".value-to-convert").value
+    )
     const currencyValueToConvert = document.querySelector(".currency-value-to-convert") //valor real
     const currencyValueConverted = document.getElementById("currency-value")      // valor de outras moedas
 
+    //ASYNC AWAIT
+    const data = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,BTC-BRL").then(response => response.json())
 
 
     // valores fixos das moedas em relação ao real (1 unidade em real)
-    const dolarToday = 5.52
-    const euroToday = 6.40
-    const libraToday = 7.32
-    const btcToday = 350000.00
+
+
+    const dolarToday = Number(data.USDBRL.high)
+    const euroToday = Number(data.EURBRL.high)
+    const btcToday = Number(data.BTCBRL.high)
     const realToday = 1
 
     let currencyFromRate = 1
@@ -36,9 +40,9 @@ function convertValues() {
         currencyFromRate = euroToday
     }
 
-    if (currencySelect.value == "libra") {
-        currencyFromRate = libraToday
-    }
+    // if (currencySelect.value == "libra") {
+    //     currencyFromRate = libraToday
+    // }
 
     if (currencySelect.value == "btc") {
         currencyFromRate = btcToday
@@ -62,11 +66,11 @@ function convertValues() {
         currencyCodeTo = "EUR"
     }
 
-    if (currencyToSelect.value == "libra") {
-        currencyToRate = libraToday
-        localeTo = "en-GB"
-        currencyCodeTo = "GBP"
-    }
+    // if (currencyToSelect.value == "libra") {
+    //     currencyToRate = libraToday
+    //     localeTo = "en-GB"
+    //     currencyCodeTo = "GBP"
+    // }
 
     if (currencyToSelect.value == "btc") {
         currencyToRate = btcToday
@@ -89,7 +93,7 @@ function convertValues() {
     // exibe o valor convertido
 
     currencyValueConverted.innerHTML = new Intl.NumberFormat(localeTo, {
-        Style: "currency",
+        style: "currency",
         currency: currencyCodeTo
     }).format(convertedValue)
 
@@ -109,10 +113,10 @@ function convertValues() {
         currencyCodeFrom = "EUR"
     }
 
-    if (currencySelect.value == "libra") {
-        localeFrom = "en-GB"
-        currencyCodeFrom = "GBP"
-    }
+    // if (currencySelect.value == "libra") {
+    //     localeFrom = "en-GB"
+    //     currencyCodeFrom = "GBP"
+    // }
 
     if (currencySelect.value == "btc") {
         localeFrom = "en-US"
@@ -147,10 +151,10 @@ function changeCurrency() {
         currencyImage.src = "./assets/euro.png"
     }
 
-    if (currencySelect.value == "libra") {
-        currencyName.innerHTML = "Libra"
-        currencyImage.src = "./assets/libra.png"
-    }
+    // if (currencySelect.value == "libra") {
+    //     currencyName.innerHTML = "Libra"
+    //     currencyImage.src = "./assets/libra.png"
+    // }
 
     if (currencySelect.value == "btc") {
         currencyName.innerHTML = "BitCoin"
@@ -182,10 +186,10 @@ function changeCurrencyTo() {
         currencyImageTo.src = "./assets/euro.png"
     }
 
-    if (currencyToSelect.value == "libra") {
-        currencyNameTo.innerHTML = "Libra"
-        currencyImageTo.src = "./assets/libra.png"
-    }
+    // if (currencyToSelect.value == "libra") {
+    //     currencyNameTo.innerHTML = "Libra"
+    //     currencyImageTo.src = "./assets/libra.png"
+    // }
 
     if (currencyToSelect.value == "btc") {
         currencyNameTo.innerHTML = "BitCoin"
